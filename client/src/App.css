@@ -1,0 +1,240 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --purple: #6D28D9;
+  --gold: #F5B301;
+  --red: #DC2626;
+  --dark-text: #1F1B2E;
+  --light-purple: #F3EEFF;
+  --border-grey: #E5E7EB;
+  --white: #FFFFFF;
+}
+
+/* Global styles */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', sans-serif;
+  color: var(--dark-text);
+  background: var(--white);
+}
+
+/* Main container */
+.app-container {
+  width: 1350px;
+  max-width: calc(100% - 64px);
+  margin: 48px auto 32px;
+}
+
+/* Heading */
+h1 {
+  color: var(--purple);
+  font-size: 48px;
+  font-weight: 700;
+  margin: 0 0 32px;
+}
+
+/* Task form */
+.task-form {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 32px;
+}
+
+/* Inputs and select */
+input,
+select {
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  color: var(--dark-text);
+  padding: 8px;
+  border: 1px solid var(--border-grey);
+  border-radius: 6px;
+  height: 36px;
+}
+
+.task-input {
+  width: 460px;
+}
+
+/* Buttons */
+button {
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  padding: 8px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+button:hover {
+  opacity: 0.85;
+}
+
+/* Add button */
+.task-form button {
+  background-color: var(--purple);
+  color: var(--white);
+}
+
+/* Filter section */
+.app-container > p {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 22px;
+  margin: 0 0 32px;
+}
+
+/* All filter */
+.app-container > p button:first-of-type {
+  background-color: var(--gold);
+  color: var(--dark-text);
+}
+
+/* Active and Done filters */
+.app-container > p button:not(:first-of-type) {
+  background-color: var(--purple);
+  color: var(--white);
+}
+
+/* Active filter */
+.active-filter {
+  font-weight: 700;
+}
+
+/* Task table */
+.task-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid var(--border-grey);
+  table-layout: auto;
+}
+
+/* Table header */
+.task-table th {
+  background-color: var(--light-purple);
+  color: var(--dark-text);
+  font-size: 22px;
+  font-weight: 700;
+  text-align: center;
+  padding: 14px 16px;
+  border: 1px solid var(--border-grey);
+}
+
+/* Table cells */
+.task-table td {
+  font-size: 22px;
+  padding: 12px 14px;
+  border: 1px solid var(--border-grey);
+  vertical-align: middle;
+}
+
+/* Checkbox */
+.task-table td:first-child {
+  text-align: center;
+  width: 125px;
+}
+
+.task-table input[type="checkbox"] {
+  width: 19px;
+  height: 19px;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* Completed tasks */
+.completed-task {
+  text-decoration: line-through;
+  opacity: 0.75;
+}
+
+/* Priority colours */
+.priority-high {
+  color: var(--red);
+}
+
+.priority-medium {
+  color: #D9A52D;
+}
+
+.priority-low {
+  color: green;
+}
+
+/* Actions column */
+.task-table td:last-child {
+  white-space: nowrap;
+  text-align: center;
+}
+
+/* Edit and Delete buttons */
+.task-table td:last-child button {
+  margin-right: 8px;
+  min-width: 84px;
+}
+
+/* Edit button */
+.task-table td:last-child button:first-child {
+  background-color: var(--purple);
+  color: var(--white);
+}
+
+/* Delete button */
+.task-table td:last-child button:last-child {
+  background-color: var(--red);
+  color: var(--white);
+}
+
+/* Responsive layout */
+@media (max-width: 768px) {
+  .app-container {
+    width: 100%;
+    max-width: calc(100% - 32px);
+    margin: 24px auto;
+  }
+
+  h1 {
+    font-size: 32px;
+  }
+
+  .task-form {
+    flex-wrap: wrap;
+  }
+
+  .task-input {
+    width: 100%;
+  }
+
+  .app-container > p {
+    flex-wrap: wrap;
+    font-size: 16px;
+  }
+
+  .task-table {
+    min-width: 650px;
+  }
+
+  .app-container {
+    overflow-x: auto;
+  }
+
+  .task-table th,
+  .task-table td {
+    font-size: 14px;
+    padding: 8px;
+  }
+
+  .task-table td:last-child button {
+    min-width: auto;
+    margin-right: 4px;
+  }
+}
